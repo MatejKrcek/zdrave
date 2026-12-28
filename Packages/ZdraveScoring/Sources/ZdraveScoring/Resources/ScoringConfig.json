@@ -1,0 +1,167 @@
+{
+  "version": 1,
+  "baseline": {
+    "ewmaSpanDays": 30,
+    "sdWindowDays": 60,
+    "winsorizeZ": 3.0,
+    "minSamples": 4,
+    "minNightsForRecovery": 4,
+    "fullPersonalisationDays": 30,
+    "sdFloor": {
+      "hrv": 0.05,
+      "rhr": 1.0,
+      "respRate": 0.3,
+      "temperature": 0.15,
+      "spo2": 0.3
+    }
+  },
+  "recovery": {
+    "weights": {
+      "hrv": 0.55,
+      "rhr": 0.2,
+      "respRate": 0.1,
+      "temperature": 0.1,
+      "spo2": 0.05
+    },
+    "minAvailableWeight": 0.55,
+    "logisticK": 1.25,
+    "logisticB": 0.47,
+    "bands": {
+      "high": 67,
+      "medium": 34
+    }
+  },
+  "sleepNeed": {
+    "sleepLatencyMin": 15,
+    "debtWindowNights": 14,
+    "historyDays": 60,
+    "catchUpDefaultMin": 30,
+    "sickTempDeltaC": 0.5
+  },
+  "sleepScore": {
+    "weights": {
+      "sufficiency": 0.35,
+      "efficiency": 0.15,
+      "continuity": 0.1,
+      "rem": 0.12,
+      "deep": 0.12,
+      "hrDip": 0.16
+    },
+    "efficiencyRange": [
+      0.75,
+      0.92
+    ],
+    "awakeningsPerHourRange": [
+      5.0,
+      1.0
+    ],
+    "remPctRange": [
+      0.05,
+      0.2
+    ],
+    "deepPctRange": [
+      0.03,
+      0.15
+    ],
+    "hrDipRange": [
+      0.0,
+      0.15
+    ],
+    "bands": {
+      "high": 80,
+      "medium": 60
+    }
+  },
+  "virtualAge": {
+    "windowDays": 180,
+    "paceWindowDays": 30,
+    "minDaysForScore": 14,
+    "paceStableYears": 0.3,
+    "rhrYearsPer10Bpm": 1.0,
+    "rhr": {
+      "ref": 60,
+      "cap": 2.5
+    },
+    "sleepRefMin": 450,
+    "sleepLowMin": 420,
+    "sleepHighMin": 540,
+    "sleepYearsPerHourBelow": 0.75,
+    "sleepYearsPerHourAbove": 0.5,
+    "sleepBonusAtRef": 0.25,
+    "sleepCap": 2,
+    "consistencyRefStdMin": 60,
+    "consistencyYearsPer30Min": 0.4,
+    "consistencyCap": 1.5,
+    "stepsRef": 8000,
+    "stepsYearsPer2000Below": 0.6,
+    "stepsYearsPer2000Above": 0.3,
+    "stepsSaturateAt": 12000,
+    "stepsCap": 2,
+    "zones13": {
+      "ref": 150,
+      "cap": 1.5
+    },
+    "zones45": {
+      "ref": 75,
+      "cap": 1.5
+    },
+    "strength": {
+      "ref": 60,
+      "cap": 1
+    },
+    "vo2YearsPerDecile": 0.8,
+    "vo2Cap": 3,
+    "leanMassRefFFMIMale": 19,
+    "leanMassRefFFMIFemale": 15,
+    "leanMassUnitsPerCap": 3,
+    "leanMassCap": 1,
+    "overlapRhrWhenVo2": 0.7,
+    "overlapZonesWhenVo2": 0.8,
+    "maxSessionMin": 240
+  },
+  "strain": {
+    "zoneWeights": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "k": 30,
+    "referenceLoad": 400,
+    "minMinutesForDay": 360,
+    "targetSpread": 7,
+    "targetRecoveryLow": 0.75,
+    "targetRecoveryHigh": 1.25,
+    "targetRecentWeight": 0.1,
+    "targetDefaultBase": 35,
+    "lightReserveFraction": 0.25,
+    "lightWeight": 0.5
+  },
+  "stress": {
+    "stepsMaskThreshold": 20,
+    "workoutTailMinutes": 10,
+    "calmPercentile": 0.1,
+    "reserveFraction": 0.3,
+    "sleepZScale": 20,
+    "bands": [
+      25,
+      50,
+      75
+    ],
+    "fullPersonalisationDays": 30
+  },
+  "energy": {
+    "startDefault": 50,
+    "wakeRecoveryWeight": 0.5,
+    "drainBasePerMin": 0.06,
+    "drainStressPerMin": 0.1,
+    "drainLoadPerMin": 0.05,
+    "rechargeRestPerMin": 0.02,
+    "rechargeSleepPerMin": 0.22,
+    "restStressThreshold": 25,
+    "exponent": 0.6,
+    "minLevel": 2
+  }
+}

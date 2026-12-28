@@ -1,0 +1,9 @@
+// "Personal" configuration: signs with a free personal Apple team. Same entitlements (App Group, HealthKit,
+// keychain group) under separate IDs; a free-team build expires after 7 days.
+// Set ZD_PERSONAL_TEAM_ID in Secrets.xcconfig. Install with `scripts/install-iphone.sh --personal`.
+#include "Shared.xcconfig"
+
+ZD_BUNDLE_ID = cz.matejkrcek.zdrave
+APP_GROUP_ID = group.cz.matejkrcek.zdrave
+KEYCHAIN_GROUP_SUFFIX = cz.matejkrcek.zdrave.shared
+DEVELOPMENT_TEAM = $(ZD_PERSONAL_TEAM_ID)

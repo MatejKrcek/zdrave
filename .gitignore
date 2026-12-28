@@ -1,0 +1,31 @@
+# Local env files
+.env.local
+.env*.local
+
+# Legacy Scriptable widgets: these .js files contain a live Google client secret + refresh token.
+# They stay on disk (parity tests read them) but never enter git history.
+legacy/scriptable/*.js
+!legacy/scriptable/widget-alarm.js
+
+# Private notes (release log, design spec with account details) stay on this Mac only
+docs/private/
+
+# Generated preview of a legacy widget: shows real health readings
+legacy/scriptable/widget-preview.png
+legacy/scriptable/preview.html
+
+# Local-only secrets for the iOS build (OpenAI key etc. live in Keychain, never here)
+Config/Secrets.xcconfig
+
+# Xcode / SwiftPM
+*.xcodeproj/
+build/
+DerivedData/
+.build/
+.swiftpm/
+xcuserdata/
+*.xcuserstate
+
+# Tooling / OS
+.DS_Store
+.playwright-mcp/

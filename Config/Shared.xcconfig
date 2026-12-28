@@ -1,0 +1,16 @@
+// Shared build settings for Zdrave. Nothing secret or personal lives here.
+// Your own values go in Config/Secrets.xcconfig (git-ignored); see Config/Secrets.example.xcconfig.
+
+ZD_BUNDLE_ID = com.matejkrcek.Zdrave
+APP_GROUP_ID = group.com.matejkrcek.Zdrave
+KEYCHAIN_GROUP_SUFFIX = com.matejkrcek.Zdrave.shared
+
+// Google iOS OAuth client ID. iOS clients have no secret (PKCE proves the exchange). Without a real ID the Google
+// button is disabled and the app runs on Apple Health only.
+GOOGLE_IOS_CLIENT_ID = REPLACE_ME.apps.googleusercontent.com
+
+// Apple Developer team that signs the app. Empty here: set it in Secrets.xcconfig (or pick a team in Xcode).
+DEVELOPMENT_TEAM =
+
+// Local values (git-ignored).
+#include? "Secrets.xcconfig"
